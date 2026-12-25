@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root=$(git rev-parse --show-toplevel) || {
+  printf 'Erreur : impossible de trouver la racine du dépôt Git.\n' >&2
+  exit 1
+}
+
+cd "$root"
+
+export PATH="${CARGO_HOME:-$HOME/.cargo}/bin:$PATH"
+
+./scripts/local/install-standardizer.sh
+
+standardizer fix
